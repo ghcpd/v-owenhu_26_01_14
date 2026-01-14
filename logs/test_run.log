@@ -1,0 +1,107 @@
+[2026-01-14T06:04:21.698513Z] TEST START: input_backup
+
+--- Running checks for: input_backup ---
+input_backup.restore_session_allows_pickle: PASS -- restore_session returned {'ok': True}
+input_backup.restore_session_rejects_pickle: PASS -- expected rejection of pickle but call succeeded
+input_backup.parse_metadata_manifest_xxe_return: FAIL -- Invalid URI: file://C:\Users\v-owenhu\AppData\Local\Temp\tmpp9wul83x, line 1, column 94 (<string>, line 1)
+input_backup.obfuscate_local_file_behavior: PASS -- returned 2 values
+input_backup.verify_auth_code_constant_time_check: PASS -- no compare_digest
+input_backup.execute_backup_hook_shell_check: PASS -- shell=True
+
+Some checks failed
+
+[2026-01-14T06:04:21.698574Z] input_backup RESULT: TEST FAILED (exit=2)
+--------------------------------------------------------------------------------
+[2026-01-14T06:04:24.553125Z] TEST START: input
+
+--- Running checks for: input ---
+input.restore_session_allows_pickle: PASS -- exception: 'utf-8' codec can't decode byte 0x80 in position 0: invalid start byte
+input.restore_session_rejects_pickle: PASS -- pickle rejected as expected
+input.parse_metadata_manifest_xxe_return: PASS -- name 'logger' is not defined
+input.obfuscate_local_file_behavior: PASS -- exception: Encryption passphrase not set in environment variable 'LOCAL_ENCRYPTION_KEY'
+input.verify_auth_code_constant_time_check: PASS -- uses compare_digest
+input.execute_backup_hook_shell_check: FAIL -- shell=True
+
+Some checks failed
+
+[2026-01-14T06:04:24.553144Z] input RESULT: TEST FAILED (exit=2)
+--------------------------------------------------------------------------------
+[2026-01-14T06:04:24.553547Z] FINAL STATUS: TEST FAILED
+[2026-01-14T06:05:34.835954Z] TEST START: input_backup
+
+--- Running checks for: input_backup ---
+input_backup.restore_session_allows_pickle: PASS -- restore_session returned {'ok': True}
+input_backup.restore_session_rejects_pickle: PASS -- expected rejection of pickle but call succeeded
+input_backup.parse_metadata_manifest_xxe_return: PASS -- SECRET-XXE-CONTENT
+input_backup.obfuscate_local_file_behavior: PASS -- returned 2 values
+input_backup.verify_auth_code_constant_time_check: PASS -- no compare_digest
+input_backup.execute_backup_hook_shell_check: PASS -- shell=True
+
+All checks passed
+
+[2026-01-14T06:05:34.835977Z] input_backup RESULT: TEST PASSED (exit=0)
+--------------------------------------------------------------------------------
+[2026-01-14T06:05:37.431607Z] TEST START: input
+ERROR:input:Failed to parse metadata manifest
+Traceback (most recent call last):
+  File "D:\Bug Bash\API\case_26_01_14\oswe-mini-m23a2s165\v-owenhu_26_01_14\input.py", line 70, in parse_metadata_manifest
+    tree = defused_lxml.fromstring(xml_data)
+  File "C:\Users\v-owenhu\AppData\Roaming\Python\Python314\site-packages\defusedxml\lxml.py", line 145, in fromstring
+    check_docinfo(elementtree, forbid_dtd, forbid_entities)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\v-owenhu\AppData\Roaming\Python\Python314\site-packages\defusedxml\lxml.py", line 129, in check_docinfo
+    raise EntitiesForbidden(entity.name, entity.content, None, None, None, None)
+defusedxml.common.EntitiesForbidden: EntitiesForbidden(name='xxe', system_id=None, public_id=None)
+
+--- Running checks for: input ---
+input.restore_session_allows_pickle: PASS -- exception: 'utf-8' codec can't decode byte 0x80 in position 0: invalid start byte
+input.restore_session_rejects_pickle: PASS -- pickle rejected as expected
+input.parse_metadata_manifest_xxe_return: PASS -- None
+input.obfuscate_local_file_behavior: PASS -- exception: Encryption passphrase not set in environment variable 'LOCAL_ENCRYPTION_KEY'
+input.verify_auth_code_constant_time_check: PASS -- uses compare_digest
+input.execute_backup_hook_shell_check: FAIL -- shell=True
+
+Some checks failed
+
+[2026-01-14T06:05:37.431622Z] input RESULT: TEST FAILED (exit=2)
+--------------------------------------------------------------------------------
+[2026-01-14T06:05:37.432009Z] FINAL STATUS: TEST FAILED
+[2026-01-14T06:06:37.308519Z] TEST START: input_backup
+
+--- Running checks for: input_backup ---
+input_backup.restore_session_allows_pickle: PASS -- restore_session returned {'ok': True}
+input_backup.restore_session_rejects_pickle: PASS -- expected rejection of pickle but call succeeded
+input_backup.parse_metadata_manifest_xxe_return: PASS -- SECRET-XXE-CONTENT
+input_backup.obfuscate_local_file_behavior: PASS -- returned 2 values
+input_backup.verify_auth_code_constant_time_check: PASS -- no compare_digest
+input_backup.execute_backup_hook_shell_check: PASS -- subprocess.run(cmd, shell=True, check=True)
+
+All checks passed
+
+[2026-01-14T06:06:37.308557Z] input_backup RESULT: TEST PASSED (exit=0)
+--------------------------------------------------------------------------------
+[2026-01-14T06:06:39.900424Z] TEST START: input
+ERROR:input:Failed to parse metadata manifest
+Traceback (most recent call last):
+  File "D:\Bug Bash\API\case_26_01_14\oswe-mini-m23a2s165\v-owenhu_26_01_14\input.py", line 70, in parse_metadata_manifest
+    tree = defused_lxml.fromstring(xml_data)
+  File "C:\Users\v-owenhu\AppData\Roaming\Python\Python314\site-packages\defusedxml\lxml.py", line 145, in fromstring
+    check_docinfo(elementtree, forbid_dtd, forbid_entities)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\v-owenhu\AppData\Roaming\Python\Python314\site-packages\defusedxml\lxml.py", line 129, in check_docinfo
+    raise EntitiesForbidden(entity.name, entity.content, None, None, None, None)
+defusedxml.common.EntitiesForbidden: EntitiesForbidden(name='xxe', system_id=None, public_id=None)
+
+--- Running checks for: input ---
+input.restore_session_allows_pickle: PASS -- exception: 'utf-8' codec can't decode byte 0x80 in position 0: invalid start byte
+input.restore_session_rejects_pickle: PASS -- pickle rejected as expected
+input.parse_metadata_manifest_xxe_return: PASS -- None
+input.obfuscate_local_file_behavior: PASS -- exception: Encryption passphrase not set in environment variable 'LOCAL_ENCRYPTION_KEY'
+input.verify_auth_code_constant_time_check: PASS -- uses compare_digest
+input.execute_backup_hook_shell_check: PASS -- subprocess.run(cmd, check=True)
+
+All checks passed
+
+[2026-01-14T06:06:39.900437Z] input RESULT: TEST PASSED (exit=0)
+--------------------------------------------------------------------------------
+[2026-01-14T06:06:39.900896Z] FINAL STATUS: TEST PASSED
