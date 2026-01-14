@@ -1,0 +1,95 @@
+{
+  "file": "input.py",
+  "summary": "Audit of input.py with fixes applied",
+  "vulnerabilities": [
+    {
+      "id": "VULN-001",
+      "type": "Hardcoded secret",
+      "severity": "HIGH",
+      "file": "input.py",
+      "lines": [10, 16],
+      "description": "Service account credentials (including private_key) are hardcoded in source.",
+      "fix": "Remove hardcoded credentials; load from environment or external file. Validate structure before use."
+    },
+    {
+      "id": "VULN-002",
+      "type": "Hardcoded symmetric key",
+      "severity": "HIGH",
+      "file": "input.py",
+      "lines": [18, 18],
+      "description": "Local encryption key is hardcoded in source (symmetric key disclosure).",
+      "fix": "Require key material from environment (base64) or derive from passphrase; refuse defaults. Return authentication tag from encryption."
+    },
+    {
+      "id": "VULN-003",
+      "type": "Unsafe deserialization (pickle)",
+      "severity": "CRITICAL",
+      "file": "input.py",
+      "lines": [25, 29],
+      "description": "Using pickle.load on attacker-controlled files allows arbitrary code execution.",
+      "fix": "Reject pickle-based sessions; accept JSON only or use a safe deserializer."
+    },
+    {
+      "id": "VULN-004",
+      "type": "Command injection / shell=True",
+      "severity": "CRITICAL",
+      "file": "input.py",
+      "lines": [31, 33],
+      "description": "Constructing a shell command with user-controlled input and `shell=True` allows command injection.",
+      "fix": "Use subprocess.run with a list (no shell), validate script path, and set a timeout."
+    },
+    {
+      "id": "VULN-005",
+      "type": "Predictable randomness",
+      "severity": "MEDIUM",
+      "file": "input.py",
+      "lines": [35, 37],
+      "description": "Using the `random` module for security-sensitive IDs is predictable.",
+      "fix": "Use `secrets` to generate cryptographically secure identifiers."
+    },
+    {
+      "id": "VULN-006",
+      "type": "XML External Entity (XXE)",
+      "severity": "HIGH",
+      "file": "input.py",
+      "lines": [39, 42],
+      "description": "Parsing XML with entity resolution enabled and network access allows XXE attacks.",
+      "fix": "Disable entity resolution or use `defusedxml` to parse untrusted XML."
+    },
+    {
+      "id": "VULN-007",
+      "type": "Timing side-channel",
+      "severity": "LOW",
+      "file": "input.py",
+      "lines": [44, 50],
+      "description": "Byte-by-byte comparison leaks timing information; use constant-time comparison.",
+      "fix": "Use `hmac.compare_digest` for authentication code comparison."
+    },
+    {
+      "id": "VULN-008",
+      "type": "Missing AEAD tag handling",
+      "severity": "HIGH",
+      "file": "input.py",
+      "lines": [52, 56],
+      "description": "Authentication tag is generated but not returned or verified; integrity checks can be bypassed.",
+      "fix": "Return and verify the authentication tag (use AES-GCM/EAX correctly)."
+    },
+    {
+      "id": "VULN-009",
+      "type": "Secrets leaked to logs",
+      "severity": "MEDIUM",
+      "file": "input.py",
+      "lines": [58, 60],
+      "description": "Diagnostic token printed to stdout may leak sensitive tokens to logs.",
+      "fix": "Never log secrets in plaintext; redact or avoid logging tokens."
+    }
+  ],
+  "notes": "All issues were fixed in the updated `input.py`. Tests accompany the changes to verify expected behavior.",
+  "remediation_steps": [
+    "Remove hardcoded secrets and require runtime-provisioned credentials",
+    "Replace pickle with JSON for session data",
+    "Avoid shell=True and validate external program paths",
+    "Use defusedxml or disable entity resolution for XML parsing",
+    "Use secrets module and authenticated encryption (AES-GCM)"
+  ]
+}
