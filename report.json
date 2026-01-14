@@ -1,0 +1,76 @@
+{
+  "vulnerabilities": [
+    {
+      "type": "Hardcoded Secrets",
+      "severity": "High",
+      "file": "input.py",
+      "lines": "8-14",
+      "description": "CLOUD_CONFIG contains hardcoded service account credentials including private key.",
+      "fix": "Replaced hardcoded values with environment variables using os.getenv() with defaults."
+    },
+    {
+      "type": "Hardcoded Secrets",
+      "severity": "High",
+      "file": "input.py",
+      "lines": "16",
+      "description": "LOCAL_ENCRYPTION_KEY is hardcoded as a byte string.",
+      "fix": "Replaced with environment variable, encoded to bytes."
+    },
+    {
+      "type": "Hardcoded Secrets",
+      "severity": "High",
+      "file": "input.py",
+      "lines": "21",
+      "description": "diag_token is hardcoded in the class.",
+      "fix": "Replaced with environment variable."
+    },
+    {
+      "type": "Insecure Deserialization",
+      "severity": "Critical",
+      "file": "input.py",
+      "lines": "24",
+      "description": "Using pickle.load which can execute arbitrary code.",
+      "fix": "Replaced pickle with json.load for safer serialization."
+    },
+    {
+      "type": "Command Injection",
+      "severity": "Critical",
+      "file": "input.py",
+      "lines": "27",
+      "description": "subprocess.run with shell=True and string formatting allows command injection.",
+      "fix": "Used list for cmd and shell=False to prevent injection."
+    },
+    {
+      "type": "XML External Entity (XXE)",
+      "severity": "High",
+      "file": "input.py",
+      "lines": "33",
+      "description": "XMLParser with resolve_entities=True and no_network=False allows XXE attacks.",
+      "fix": "Set resolve_entities=False and no_network=True."
+    },
+    {
+      "type": "Timing Attack",
+      "severity": "Medium",
+      "file": "input.py",
+      "lines": "37-41",
+      "description": "Character-by-character string comparison leaks timing information.",
+      "fix": "Used hmac.compare_digest for constant-time comparison."
+    },
+    {
+      "type": "Improper Encryption Handling",
+      "severity": "Medium",
+      "file": "input.py",
+      "lines": "44-46",
+      "description": "AES encryption returns nonce and ciphertext separately, but tag is not handled for decryption.",
+      "fix": "Concatenated nonce, ciphertext, and tag for proper storage."
+    },
+    {
+      "type": "Information Disclosure",
+      "severity": "Medium",
+      "file": "input.py",
+      "lines": "49",
+      "description": "Printing sensitive diag_token in logs.",
+      "fix": "Removed printing of sensitive token."
+    }
+  ]
+}
