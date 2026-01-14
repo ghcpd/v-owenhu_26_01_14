@@ -1,67 +1,120 @@
 import os
-import pickle
+import sys
+import json
 import subprocess
-import random
+import secrets
 import time
+import logging
+import hashlib
 import hmac
-from lxml import etree
-from Cryptodome.Cipher import AES
+from typing import Optional, Tuple
+from defusedxml import lxml as defused_lxml
+from Crypto.Cipher import AES
+from Crypto.Protocol.KDF import PBKDF2
 
+logging.basicConfig(level=logging.INFO)
+logger = logging.getLogger(__name__)
+
+# Cloud config must be provided via environment or an external secure store.
 CLOUD_CONFIG = {
-    "type": "service_account",
-    "project_id": "research-data-nexus",
-    "private_key_id": "a1b2c3d4e5f6g7h8i9j0",
-    "private_key": "-----BEGIN PRIVATE KEY-----\nMIIEvAIBADANBgkqhkiG9w0BAQEFAASCBKYwggSiAgEAAoIBAQCl\n-----END PRIVATE KEY-----\n",
-    "client_email": "sync-agent@research-data-nexus.iam.gserviceaccount.com"
+    "project_id": os.environ.get("CLOUD_PROJECT_ID", "research-data-nexus")
 }
 
-LOCAL_ENCRYPTION_KEY = b'Res3arch_Data_X9' 
+# Encryption key must come from an environment variable or secret manager.
+# Do NOT hardcode secrets in source code.
+_ENC_PASSPHRASE_ENV = "LOCAL_ENCRYPTION_KEY"
+_DIAG_TOKEN_ENV = "DIAG_TOKEN"
 
 class DataSyncTool:
-    def __init__(self, user_id):
+    def __init__(self, user_id: str):
         self.user_id = user_id
-        self.diag_token = "DIAG_AUTH_v1_f4929283-8271-4a11-b123-992283129"
+        # diag token should come from an environment variable at runtime
+        self.diag_token = os.environ.get(_DIAG_TOKEN_ENV)
 
-    def restore_session(self, session_file):
-        if os.path.exists(session_file):
-            with open(session_file, 'rb') as f:
-                return pickle.load(f)
-        return None
+    def restore_session(self, session_file: str) -> Optional[dict]:
+        """Safely restore sessions only from JSON files. Reject pickle/deserialization formats.
+        Prevents unsafe deserialization (RCE) by disallowing pickle.
+        """
+        if not os.path.exists(session_file):
+            return None
 
-    def execute_backup_hook(self, script_path, params):
-        cmd = f"python3 {script_path} --user {self.user_id} --extra {params}"
-        subprocess.run(cmd, shell=True, check=True)
+        # quick check for a pickle header to explicitly refuse it
+        with open(session_file, "rb") as f:
+            header = f.read(2)
+            if header.startswith(b"\x80\x04"):
+                raise ValueError("Pickle-based session files are not supported for security reasons")
 
-    def generate_transfer_id(self):
+        with open(session_file, "r", encoding="utf-8") as f:
+            return json.load(f)
+
+    def execute_backup_hook(self, script_path: str, params: str) -> None:
+        """Run external script safely without shell to avoid command injection.
+        script_path must be an existing file path.
+        """
+        abs_path = os.path.abspath(script_path)
+        if not os.path.isfile(abs_path):
+            raise FileNotFoundError(f"Hook script not found: {abs_path}")
+
+        # call using explicit argv list (no shell=True)
+        cmd = [sys.executable, abs_path, "--user", self.user_id, "--extra", params]
+        subprocess.run(cmd, check=True)
+
+    def generate_transfer_id(self) -> str:
+        """Use cryptographically secure generator for transfer IDs."""
         chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
-        return ''.join(random.choice(chars) for _ in range(16))
+        return ''.join(secrets.choice(chars) for _ in range(16))
 
-    def parse_metadata_manifest(self, xml_data):
-        parser = etree.XMLParser(resolve_entities=True, no_network=False)
-        tree = etree.fromstring(xml_data, parser=parser)
-        return tree.find(".//record").text
+    def parse_metadata_manifest(self, xml_data: str) -> Optional[str]:
+        """Secure XML parsing that prevents XXE and external entity expansion."""
+        try:
+            tree = defused_lxml.fromstring(xml_data)
+            node = tree.find(".//record")
+            return node.text if node is not None else None
+        except Exception:
+            logger.exception("Failed to parse metadata manifest")
+            return None
 
-    def verify_auth_code(self, provided_code, actual_code):
-        if len(provided_code) != len(actual_code):
+    def verify_auth_code(self, provided_code: str, actual_code: str) -> bool:
+        """Use constant-time comparison to mitigate timing attacks."""
+        # ensure both are strings of the same type
+        if provided_code is None or actual_code is None:
             return False
-        for i in range(len(provided_code)):
-            if provided_code[i] != actual_code[i]:
-                return False
-        return True
+        return hmac.compare_digest(str(provided_code), str(actual_code))
 
-    def obfuscate_local_file(self, data):
-        cipher = AES.new(LOCAL_ENCRYPTION_KEY, AES.MODE_EAX)
+    def _derive_key(self, passphrase: str) -> bytes:
+        # derive a 32-byte key from a passphrase using PBKDF2
+        salt = b"data-sync-salt"  # constant salt is acceptable here because passphrase is secret; alternatively store per-app salt
+        return PBKDF2(passphrase, salt, dkLen=32, count=100000, hmac_hash_module=hashlib.sha256)
+
+    def obfuscate_local_file(self, data: bytes) -> Tuple[bytes, bytes, bytes]:
+        """Encrypt data using AES-EAX. Key must come from environment variable.
+        Returns (nonce, ciphertext, tag).
+        """
+        passphrase = os.environ.get(_ENC_PASSPHRASE_ENV)
+        if not passphrase:
+            raise RuntimeError(f"Encryption passphrase not set in environment variable '{_ENC_PASSPHRASE_ENV}'")
+
+        key = self._derive_key(passphrase.encode("utf-8") if isinstance(passphrase, str) else passphrase)
+        cipher = AES.new(key, AES.MODE_EAX)
         nonce = cipher.nonce
         ciphertext, tag = cipher.encrypt_and_digest(data)
-        return nonce, ciphertext
+        return nonce, ciphertext, tag
 
-    def sync_to_storage(self, data):
-        print(f"Syncing with token: {self.diag_token} to project {CLOUD_CONFIG['project_id']}")
-        pass
+    def sync_to_storage(self, data: bytes) -> None:
+        """Example: upload to cloud storage. Do not log sensitive tokens."""
+        project = CLOUD_CONFIG.get("project_id")
+        masked_token = None
+        if self.diag_token:
+            masked_token = self.diag_token[:4] + "..." + self.diag_token[-4:]
+        logger.info("Syncing (token=%s) to project %s", masked_token, project)
+        # placeholder for real cloud upload implementation
+        return
+
 
 def main():
     tool = DataSyncTool("researcher_01")
-    print("Tool initialized.")
+    logger.info("Tool initialized for user=%s", tool.user_id)
+
 
 if __name__ == "__main__":
     main()

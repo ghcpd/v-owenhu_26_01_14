@@ -1,0 +1,96 @@
+{
+  "file": "input.py",
+  "summary": "Security audit and hardening applied to input.py. Removed hardcoded secrets, unsafe deserialization, XXE, command injection, timing leaks, and improved cryptography usage.",
+  "issues": [
+    {
+      "id": "V001",
+      "title": "Hardcoded cloud service account credentials",
+      "type": "Hardcoded secret",
+      "severity": "Critical",
+      "affected_lines": "10-16",
+      "description": "Service account private key and identifiers were embedded in source code.",
+      "fix": "Removed embedded credentials; `CLOUD_CONFIG` now reads project identifier from environment. Secrets must be supplied via environment variables or secret manager.",
+      "secure_replacement": "CLOUD_CONFIG = {\n  \"project_id\": os.environ.get(\"CLOUD_PROJECT_ID\", \"research-data-nexus\")\n}"
+    },
+    {
+      "id": "V002",
+      "title": "Hardcoded local encryption key",
+      "type": "Hardcoded secret",
+      "severity": "High",
+      "affected_lines": "18",
+      "description": "Encryption key was hardcoded in source (predictable secret disclosure).",
+      "fix": "Require encryption passphrase from environment variable `LOCAL_ENCRYPTION_KEY` and derive a key using PBKDF2.",
+      "secure_replacement": "derive key from env passphrase using PBKDF2 and use AES-EAX; raise if missing"
+    },
+    {
+      "id": "V003",
+      "title": "Use of pickle for session restore (unsafe deserialization)",
+      "type": "Insecure deserialization",
+      "severity": "Critical",
+      "affected_lines": "25-29",
+      "description": "`pickle.load` on attacker-controlled files can lead to remote code execution.",
+      "fix": "Disallow pickle-based session files; accept only JSON. Detect pickle header and raise an error.",
+      "secure_replacement": "open session file as text and use `json.load` after refusing pickle headers"
+    },
+    {
+      "id": "V004",
+      "title": "Command injection via shell usage",
+      "type": "OS command injection",
+      "severity": "High",
+      "affected_lines": "31-33",
+      "description": "Using `subprocess.run` with `shell=True` and string interpolation allows command injection.",
+      "fix": "Invoke subprocess with an argv list (no shell=True) and validate the script path exists.",
+      "secure_replacement": "subprocess.run([sys.executable, abs_path, '--user', user, '--extra', params], check=True)"
+    },
+    {
+      "id": "V005",
+      "title": "Predictable transfer ID generation",
+      "type": "Weak random generator",
+      "severity": "Medium",
+      "affected_lines": "35-37",
+      "description": "`random.choice` is not cryptographically secure for identifiers that may be security-sensitive.",
+      "fix": "Use `secrets.choice` for cryptographically secure randomness.",
+      "secure_replacement": "return ''.join(secrets.choice(chars) for _ in range(16))"
+    },
+    {
+      "id": "V006",
+      "title": "XML External Entity (XXE) vulnerability",
+      "type": "XML parsing vulnerability",
+      "severity": "High",
+      "affected_lines": "39-42",
+      "description": "Parser allowed external entity resolution (`resolve_entities=True`, `no_network=False`).",
+      "fix": "Use `defusedxml.lxml.fromstring` to parse XML safely and prevent XXE.",
+      "secure_replacement": "tree = defused_lxml.fromstring(xml_data)"
+    },
+    {
+      "id": "V007",
+      "title": "Timing attack surface in auth code verification",
+      "type": "Timing side-channel",
+      "severity": "Medium",
+      "affected_lines": "44-50",
+      "description": "Manual byte-by-byte comparison leaks timing information.",
+      "fix": "Use `hmac.compare_digest` for constant-time comparison.",
+      "secure_replacement": "return hmac.compare_digest(str(provided_code), str(actual_code))"
+    },
+    {
+      "id": "V008",
+      "title": "Incomplete encryption API and missing integrity handling",
+      "type": "Cryptographic misuse",
+      "severity": "Medium",
+      "affected_lines": "52-56",
+      "description": "Function returned only nonce and ciphertext (omitted tag) and used a hardcoded key.",
+      "fix": "Require passphrase from environment, derive a strong key with PBKDF2, return nonce+ciphertext+tag.",
+      "secure_replacement": "nonce, ciphertext, tag = cipher.encrypt_and_digest(data); return nonce, ciphertext, tag"
+    },
+    {
+      "id": "V009",
+      "title": "Sensitive information leaked in logs",
+      "type": "Information disclosure",
+      "severity": "Low",
+      "affected_lines": "58-60",
+      "description": "Diagnostic token and private project metadata were printed directly, potentially leaking secrets.",
+      "fix": "Do not print tokens; mask them in logs and obtain tokens from environment variables.",
+      "secure_replacement": "logger.info(\"Syncing (token=%s) to project %s\", masked_token, project)"
+    }
+  ]
+}
