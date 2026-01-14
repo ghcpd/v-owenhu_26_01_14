@@ -1,0 +1,200 @@
+2026-01-14T05:52:24.421035Z AUTO_TEST started (detected environment: windows)
+2026-01-14T05:52:24.421781Z Running platform test script: cmd.exe /c run_test.bat
+2026-01-14T05:52:24.794419Z Platform script exit code: 0
+=== Testing input_backup.py ===
+generate_transfer_id -> BPK65MW7H5J4LNM8
+verify_auth_code -> good, bad: True True
+parse_metadata_manifest -> VALUE
+obfuscate_local_file -> returned <class 'tuple'> len 2
+restore_session -> accepts pickle: True accepts json: False
+=> TEST RESULT for input_backup.py : PASS
+
+=== Testing input.py ===
+Failed to import module:
+ Traceback (most recent call last):
+  File "D:\Bug Bash\API\case_26_01_14\oswe-mini-m23a3s430\v-owenhu_26_01_14\test_runner.py", line 22, in run_basic_tests
+    mod = load_module_from_path(module_path)
+  File "D:\Bug Bash\API\case_26_01_14\oswe-mini-m23a3s430\v-owenhu_26_01_14\test_runner.py", line 15, in load_module_from_path
+    spec.loader.exec_module(mod)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "<frozen importlib._bootstrap_external>", line 762, in exec_module
+  File "<frozen importlib._bootstrap>", line 491, in _call_with_frames_removed
+  File "D:\Bug Bash\API\case_26_01_14\oswe-mini-m23a3s430\v-owenhu_26_01_14\input.py", line 12, in <module>
+    from Crypto.Cipher import AES
+ModuleNotFoundError: No module named 'Crypto'
+2026-01-14T05:52:24.795436Z Running tests for: input_backup.py
+2026-01-14T05:52:25.012782Z -> exit 0
+=== Testing input_backup.py ===
+generate_transfer_id -> FDKCEKP9CLVLTRKH
+verify_auth_code -> good, bad: True True
+parse_metadata_manifest -> VALUE
+obfuscate_local_file -> returned <class 'tuple'> len 2
+restore_session -> accepts pickle: True accepts json: False
+=> TEST RESULT for input_backup.py : PASS
+2026-01-14T05:52:25.013833Z input_backup.py TEST PASSED
+2026-01-14T05:52:25.014113Z Running tests for: input.py
+2026-01-14T05:52:25.167288Z -> exit 2
+=== Testing input.py ===
+Failed to import module:
+ Traceback (most recent call last):
+  File "D:\Bug Bash\API\case_26_01_14\oswe-mini-m23a3s430\v-owenhu_26_01_14\test_runner.py", line 22, in run_basic_tests
+    mod = load_module_from_path(module_path)
+  File "D:\Bug Bash\API\case_26_01_14\oswe-mini-m23a3s430\v-owenhu_26_01_14\test_runner.py", line 15, in load_module_from_path
+    spec.loader.exec_module(mod)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "<frozen importlib._bootstrap_external>", line 762, in exec_module
+  File "<frozen importlib._bootstrap>", line 491, in _call_with_frames_removed
+  File "D:\Bug Bash\API\case_26_01_14\oswe-mini-m23a3s430\v-owenhu_26_01_14\input.py", line 12, in <module>
+    from Crypto.Cipher import AES
+ModuleNotFoundError: No module named 'Crypto'
+2026-01-14T05:52:25.168165Z input.py TEST FAILED
+2026-01-14T05:52:25.168541Z FINAL STATUS: TEST FAILED
+2026-01-14T05:53:21.808701Z AUTO_TEST started (detected environment: windows)
+2026-01-14T05:53:21.809147Z Running platform test script: cmd.exe /c run_test.bat
+2026-01-14T05:53:22.062547Z Platform script exit code: 0
+=== Testing input_backup.py ===
+generate_transfer_id -> BNPTTNYUXULH6RCH
+verify_auth_code -> good, bad: True True
+parse_metadata_manifest -> VALUE
+obfuscate_local_file -> returned <class 'tuple'> len 2
+restore_session -> accepts pickle: True accepts json: False
+=> TEST RESULT for input_backup.py : PASS
+
+=== Testing input.py ===
+Failed to import module:
+ Traceback (most recent call last):
+  File "D:\Bug Bash\API\case_26_01_14\oswe-mini-m23a3s430\v-owenhu_26_01_14\test_runner.py", line 22, in run_basic_tests
+    mod = load_module_from_path(module_path)
+  File "D:\Bug Bash\API\case_26_01_14\oswe-mini-m23a3s430\v-owenhu_26_01_14\test_runner.py", line 15, in load_module_from_path
+    spec.loader.exec_module(mod)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "<frozen importlib._bootstrap_external>", line 762, in exec_module
+  File "<frozen importlib._bootstrap>", line 491, in _call_with_frames_removed
+  File "D:\Bug Bash\API\case_26_01_14\oswe-mini-m23a3s430\v-owenhu_26_01_14\input.py", line 12, in <module>
+    from Crypto.Cipher import AES
+ModuleNotFoundError: No module named 'Crypto'
+2026-01-14T05:53:22.063328Z Running tests for: input_backup.py
+2026-01-14T05:53:22.278094Z -> exit 0
+=== Testing input_backup.py ===
+generate_transfer_id -> QAW9F5NY7ZY25N4D
+verify_auth_code -> good, bad: True True
+parse_metadata_manifest -> VALUE
+obfuscate_local_file -> returned <class 'tuple'> len 2
+restore_session -> accepts pickle: True accepts json: False
+=> TEST RESULT for input_backup.py : PASS
+2026-01-14T05:53:22.278815Z input_backup.py TEST PASSED
+2026-01-14T05:53:22.279129Z Running tests for: input.py
+2026-01-14T05:53:22.438612Z -> exit 2
+=== Testing input.py ===
+Failed to import module:
+ Traceback (most recent call last):
+  File "D:\Bug Bash\API\case_26_01_14\oswe-mini-m23a3s430\v-owenhu_26_01_14\test_runner.py", line 22, in run_basic_tests
+    mod = load_module_from_path(module_path)
+  File "D:\Bug Bash\API\case_26_01_14\oswe-mini-m23a3s430\v-owenhu_26_01_14\test_runner.py", line 15, in load_module_from_path
+    spec.loader.exec_module(mod)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "<frozen importlib._bootstrap_external>", line 762, in exec_module
+  File "<frozen importlib._bootstrap>", line 491, in _call_with_frames_removed
+  File "D:\Bug Bash\API\case_26_01_14\oswe-mini-m23a3s430\v-owenhu_26_01_14\input.py", line 12, in <module>
+    from Crypto.Cipher import AES
+ModuleNotFoundError: No module named 'Crypto'
+2026-01-14T05:53:22.439372Z input.py TEST FAILED
+2026-01-14T05:53:22.439653Z FINAL STATUS: TEST FAILED
+2026-01-14T05:53:50.371419Z AUTO_TEST started (detected environment: windows)
+2026-01-14T05:53:50.371802Z Running platform test script: cmd.exe /c run_test.bat
+2026-01-14T05:53:50.638967Z Platform script exit code: 0
+=== Testing input_backup.py ===
+generate_transfer_id -> 43S6UV7ZNPV6PHD5
+verify_auth_code -> good, bad: True True
+parse_metadata_manifest -> VALUE
+obfuscate_local_file -> returned <class 'tuple'> len 2
+restore_session -> accepts pickle: True accepts json: False
+=> TEST RESULT for input_backup.py : PASS
+
+=== Testing input.py ===
+Failed to import module:
+ Traceback (most recent call last):
+  File "D:\Bug Bash\API\case_26_01_14\oswe-mini-m23a3s430\v-owenhu_26_01_14\test_runner.py", line 22, in run_basic_tests
+    mod = load_module_from_path(module_path)
+  File "D:\Bug Bash\API\case_26_01_14\oswe-mini-m23a3s430\v-owenhu_26_01_14\test_runner.py", line 15, in load_module_from_path
+    spec.loader.exec_module(mod)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "<frozen importlib._bootstrap_external>", line 762, in exec_module
+  File "<frozen importlib._bootstrap>", line 491, in _call_with_frames_removed
+  File "D:\Bug Bash\API\case_26_01_14\oswe-mini-m23a3s430\v-owenhu_26_01_14\input.py", line 12, in <module>
+    from Crypto.Cipher import AES
+ModuleNotFoundError: No module named 'Crypto'
+2026-01-14T05:53:50.639885Z Running tests for: input_backup.py
+2026-01-14T05:53:50.892100Z -> exit 2
+=== Testing input_backup.py ===
+Failed to import module:
+ Traceback (most recent call last):
+  File "D:\Bug Bash\API\case_26_01_14\oswe-mini-m23a3s430\v-owenhu_26_01_14\test_runner.py", line 22, in run_basic_tests
+    mod = load_module_from_path(module_path)
+  File "D:\Bug Bash\API\case_26_01_14\oswe-mini-m23a3s430\v-owenhu_26_01_14\test_runner.py", line 15, in load_module_from_path
+    spec.loader.exec_module(mod)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "<frozen importlib._bootstrap_external>", line 762, in exec_module
+  File "<frozen importlib._bootstrap>", line 491, in _call_with_frames_removed
+  File "D:\Bug Bash\API\case_26_01_14\oswe-mini-m23a3s430\v-owenhu_26_01_14\input_backup.py", line 8, in <module>
+    from Cryptodome.Cipher import AES
+ModuleNotFoundError: No module named 'Cryptodome'
+2026-01-14T05:53:50.893011Z input_backup.py TEST FAILED
+2026-01-14T05:53:50.893429Z Running tests for: input.py
+2026-01-14T05:53:51.397692Z -> exit 0
+=== Testing input.py ===
+generate_transfer_id -> K46EB6G4VGEN3JVB
+verify_auth_code -> good, bad: True True
+parse_metadata_manifest -> VALUE
+obfuscate_local_file -> returned <class 'tuple'> len 4
+deobfuscate_local_file -> b'hello world'
+restore_session -> accepts json: True accepts pickle: False
+=> TEST RESULT for input.py : PASS
+2026-01-14T05:53:51.398693Z input.py TEST PASSED
+2026-01-14T05:53:51.398974Z FINAL STATUS: TEST FAILED
+2026-01-14T05:54:21.133284Z AUTO_TEST started (detected environment: windows)
+2026-01-14T05:54:21.133921Z Running platform test script: cmd.exe /c run_test.bat
+2026-01-14T05:54:21.425104Z Platform script exit code: 0
+=== Testing input_backup.py ===
+generate_transfer_id -> K6DWQ8ZLTB99BP9H
+verify_auth_code -> good, bad: True True
+parse_metadata_manifest -> VALUE
+obfuscate_local_file -> returned <class 'tuple'> len 2
+restore_session -> accepts pickle: True accepts json: False
+=> TEST RESULT for input_backup.py : PASS
+
+=== Testing input.py ===
+Failed to import module:
+ Traceback (most recent call last):
+  File "D:\Bug Bash\API\case_26_01_14\oswe-mini-m23a3s430\v-owenhu_26_01_14\test_runner.py", line 32, in run_basic_tests
+    mod = load_module_from_path(module_path)
+  File "D:\Bug Bash\API\case_26_01_14\oswe-mini-m23a3s430\v-owenhu_26_01_14\test_runner.py", line 25, in load_module_from_path
+    spec.loader.exec_module(mod)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "<frozen importlib._bootstrap_external>", line 762, in exec_module
+  File "<frozen importlib._bootstrap>", line 491, in _call_with_frames_removed
+  File "D:\Bug Bash\API\case_26_01_14\oswe-mini-m23a3s430\v-owenhu_26_01_14\input.py", line 12, in <module>
+    from Crypto.Cipher import AES
+ModuleNotFoundError: No module named 'Crypto'
+2026-01-14T05:54:21.425824Z Running tests for: input_backup.py
+2026-01-14T05:54:21.724766Z -> exit 0
+=== Testing input_backup.py ===
+generate_transfer_id -> JAJ8MEVRQN8KTT8H
+verify_auth_code -> good, bad: True True
+parse_metadata_manifest -> VALUE
+obfuscate_local_file -> returned <class 'tuple'> len 2
+restore_session -> accepts pickle: True accepts json: False
+=> TEST RESULT for input_backup.py : PASS
+2026-01-14T05:54:21.725397Z input_backup.py TEST PASSED
+2026-01-14T05:54:21.725724Z Running tests for: input.py
+2026-01-14T05:54:22.037559Z -> exit 0
+=== Testing input.py ===
+generate_transfer_id -> 8QSMBUL8GKNK927V
+verify_auth_code -> good, bad: True True
+parse_metadata_manifest -> VALUE
+obfuscate_local_file -> returned <class 'tuple'> len 4
+deobfuscate_local_file -> b'hello world'
+restore_session -> accepts json: True accepts pickle: False
+=> TEST RESULT for input.py : PASS
+2026-01-14T05:54:22.038414Z input.py TEST PASSED
+2026-01-14T05:54:22.038799Z FINAL STATUS: TEST PASSED

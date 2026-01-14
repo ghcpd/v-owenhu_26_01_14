@@ -1,0 +1,85 @@
+{
+  "file": "input.py",
+  "summary": "Security audit and fixes applied to input.py. Removed hardcoded secrets, disabled unsafe deserialization and XXE, fixed shell usage, replaced insecure randomness and comparison, and added proper encryption helpers and environment configuration.",
+  "findings": [
+    {
+      "id": 1,
+      "vulnerability": "Hardcoded cloud/service credentials",
+      "severity": "high",
+      "file": "input_backup.py",
+      "lines": "10-16",
+      "description": "Service account data and private key are embedded in source code. Committing credentials risks leakage and unauthorized access.",
+      "fix": "Removed CLOUD_CONFIG from source; now read cloud configuration from environment variables (CLOUD_PROJECT_ID, DIAG_TOKEN, SERVICE_ACCOUNT_JSON_PATH). See input.py for implementation."
+    },
+    {
+      "id": 2,
+      "vulnerability": "Hardcoded encryption key",
+      "severity": "high",
+      "file": "input_backup.py",
+      "lines": "18",
+      "description": "A static local encryption key (LOCAL_ENCRYPTION_KEY) is hardcoded in the repository, allowing attackers who obtain the repo to decrypt local data.",
+      "fix": "Removed hardcoded key. The new code requires LOCAL_ENCRYPTION_PASSPHRASE via environment and derives a strong AES key with PBKDF2 (see _derive_key and obfuscate_local_file in input.py)."
+    },
+    {
+      "id": 3,
+      "vulnerability": "Insecure deserialization (pickle.load)",
+      "severity": "high",
+      "file": "input_backup.py",
+      "lines": "25-29",
+      "description": "Deserializing arbitrary pickle data leads to remote code execution when loading untrusted files.",
+      "fix": "Disallowed pickle deserialization. restore_session now only accepts JSON session files and raises on non-JSON files. See input.py restore_session implementation."
+    },
+    {
+      "id": 4,
+      "vulnerability": "Shell invocation with user data (subprocess.run with shell=True)",
+      "severity": "high",
+      "file": "input_backup.py",
+      "lines": "31-33",
+      "description": "Building a shell command string with user-controlled input and invoking it with shell=True enables command injection.",
+      "fix": "Use a safe argument list and the current Python interpreter (sys.executable) with subprocess.run(..., check=True). The new execute_backup_hook checks script path existence and avoids a shell."
+    },
+    {
+      "id": 5,
+      "vulnerability": "Predictable randomness for transfer IDs",
+      "severity": "medium",
+      "file": "input_backup.py",
+      "lines": "35-37",
+      "description": "Using random.choice is not cryptographically secure and may allow guessing identifiers.",
+      "fix": "Switched to the cryptographically secure secrets.choice to generate transfer IDs (see generate_transfer_id in input.py)."
+    },
+    {
+      "id": 6,
+      "vulnerability": "XML External Entity (XXE) and unsafe XML parsing",
+      "severity": "high",
+      "file": "input_backup.py",
+      "lines": "39-42",
+      "description": "XML parsing enabled entity resolution and network access, allowing XXE attacks and data exfiltration.",
+      "fix": "Disabled entity resolution and network access in XMLParser (resolve_entities=False, no_network=True) and limited input size. parse_metadata_manifest returns None on parse errors."
+    },
+    {
+      "id": 7,
+      "vulnerability": "Timing attack via naive string comparison",
+      "severity": "medium",
+      "file": "input_backup.py",
+      "lines": "44-50",
+      "description": "Character-by-character comparison with early returns leaks information via timing differences.",
+      "fix": "Replaced manual comparison with hmac.compare_digest for constant-time comparisons."
+    },
+    {
+      "id": 8,
+      "vulnerability": "Incorrect/partial encryption handling and secret leakage",
+      "severity": "high",
+      "file": "input_backup.py",
+      "lines": "52-56, 58-60",
+      "description": "The obfuscate_local_file function ignored the authentication tag and used a hardcoded key. sync_to_storage printed a sensitive diagnostic token to stdout.",
+      "fix": "Implemented AES-GCM encryption with salt, nonce, ciphertext and tag; added deobfuscate_local_file for correct decryption. sync_to_storage now requires CLOUD_PROJECT_ID and DIAG_TOKEN from environment and logs only non-sensitive identifiers."
+    }
+  ],
+  "notes": "A backup of the original file was created as input_backup.py. The new input.py reads sensitive configuration from environment variables and includes safer implementations for XML parsing, encryption, subprocess invocation, and session handling.",
+  "actions_taken": [
+    "Created input_backup.py (original contents)",
+    "Replaced input.py with a secured implementation that avoids hardcoded secrets and common injection/deserialization issues",
+    "Added JSON report (this file)",
+    "Added environment replication files, tests, and automation scripts"
+  ]
+}
