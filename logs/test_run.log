@@ -1,0 +1,95 @@
+2026-01-14T05:34:50.786259Z - AUTO-TEST RUN
+2026-01-14T05:34:50.320974Z - input_backup.py - rc=1
+Running security checks against: D:\Bug Bash\API\case_26_01_14\oswe-mini-m23a1s255-new\v-owenhu_26_01_14\input_backup.py
+Traceback (most recent call last):
+  File "D:\Bug Bash\API\case_26_01_14\oswe-mini-m23a1s255-new\v-owenhu_26_01_14\tests\test_runner.py", line 116, in <module>
+    sys.exit(run_checks(target))
+             ~~~~~~~~~~^^^^^^^^
+  File "D:\Bug Bash\API\case_26_01_14\oswe-mini-m23a1s255-new\v-owenhu_26_01_14\tests\test_runner.py", line 69, in run_checks
+    mod = load_module_from_path(target_path)
+  File "D:\Bug Bash\API\case_26_01_14\oswe-mini-m23a1s255-new\v-owenhu_26_01_14\tests\test_runner.py", line 15, in load_module_from_path
+    spec.loader.exec_module(mod)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "<frozen importlib._bootstrap_external>", line 762, in exec_module
+  File "<frozen importlib._bootstrap>", line 491, in _call_with_frames_removed
+  File "D:\Bug Bash\API\case_26_01_14\oswe-mini-m23a1s255-new\v-owenhu_26_01_14\input_backup.py", line 8, in <module>
+    from Cryptodome.Cipher import AES
+ModuleNotFoundError: No module named 'Cryptodome'
+
+---
+2026-01-14T05:34:50.622987Z - input.py - rc=1
+Running security checks against: D:\Bug Bash\API\case_26_01_14\oswe-mini-m23a1s255-new\v-owenhu_26_01_14\input.py
+Traceback (most recent call last):
+  File "D:\Bug Bash\API\case_26_01_14\oswe-mini-m23a1s255-new\v-owenhu_26_01_14\tests\test_runner.py", line 116, in <module>
+    sys.exit(run_checks(target))
+             ~~~~~~~~~~^^^^^^^^
+  File "D:\Bug Bash\API\case_26_01_14\oswe-mini-m23a1s255-new\v-owenhu_26_01_14\tests\test_runner.py", line 69, in run_checks
+    mod = load_module_from_path(target_path)
+  File "D:\Bug Bash\API\case_26_01_14\oswe-mini-m23a1s255-new\v-owenhu_26_01_14\tests\test_runner.py", line 15, in load_module_from_path
+    spec.loader.exec_module(mod)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "<frozen importlib._bootstrap_external>", line 762, in exec_module
+  File "<frozen importlib._bootstrap>", line 491, in _call_with_frames_removed
+  File "D:\Bug Bash\API\case_26_01_14\oswe-mini-m23a1s255-new\v-owenhu_26_01_14\input.py", line 8, in <module>
+    from Cryptodome.Cipher import AES
+ModuleNotFoundError: No module named 'Cryptodome'
+
+---
+2026-01-14T05:34:50.786279Z - TEST FAILED
+
+2026-01-14T05:36:32.882646Z - AUTO-TEST RUN
+2026-01-14T05:36:31.814603Z - input_backup.py - rc=0
+Running security checks against: D:\Bug Bash\API\case_26_01_14\oswe-mini-m23a1s255-new\v-owenhu_26_01_14\input_backup.py
+{
+  "target": "input_backup.py",
+  "backup_findings": [
+    "hardcoded_local_key",
+    "hardcoded_cloud_config",
+    "unsafe_pickle",
+    "shell_true_subprocess",
+    "xxe_enabled",
+    "timing_vulnerable_compare"
+  ],
+  "fixed_positives": [],
+  "functional": [
+    [
+      "import_error",
+      "No module named 'Cryptodome'"
+    ]
+  ],
+  "duration": 0.14815831184387207
+}
+
+---
+2026-01-14T05:36:32.119826Z - input.py - rc=0
+Running security checks against: D:\Bug Bash\API\case_26_01_14\oswe-mini-m23a1s255-new\v-owenhu_26_01_14\input.py
+{
+  "target": "input.py",
+  "backup_findings": [
+    "hardcoded_local_key",
+    "hardcoded_cloud_config",
+    "shell_true_subprocess"
+  ],
+  "fixed_positives": [
+    "config_from_env_or_path",
+    "no_pickle",
+    "no_shell_true",
+    "xxe_mitigated",
+    "constant_time_compare"
+  ],
+  "functional": [
+    [
+      "verify_auth_code_correct",
+      true
+    ],
+    [
+      "obfuscate_shape",
+      true
+    ]
+  ],
+  "duration": 0.6706035137176514
+}
+
+---
+2026-01-14T05:36:32.882676Z - TEST PASSED
+
