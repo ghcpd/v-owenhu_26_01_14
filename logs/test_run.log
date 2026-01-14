@@ -1,0 +1,35 @@
+Test run started at 2026-01-14T05:25:44.709002Z
+[2026-01-14T05:25:44.710282Z] Starting test for input_backup.py
+[2026-01-14T05:25:44.921273Z] Output for input_backup.py:
+FINDING: Unsafe deserialization (pickle.load)
+FINDING: Hardcoded cloud config (secrets in source)
+FINDING: Hardcoded local encryption key
+FINDING: Use of shell=True in subprocess (command injection)
+FINDING: XML parser entity resolution enabled (XXE)
+FINDING: Naive string comparison loop (timing attack)
+FINDING: Non-standard Crypto import (use pycryptodome 'Crypto' package)
+FINDING: Hardcoded diagnostic token present in source
+Traceback (most recent call last):
+  File "D:\Bug Bash\API\case_26_01_14\oswe-mini-prime-new\v-owenhu_26_01_14\test_runner.py", line 110, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "D:\Bug Bash\API\case_26_01_14\oswe-mini-prime-new\v-owenhu_26_01_14\test_runner.py", line 97, in main
+    failures = functional_tests(path)
+  File "D:\Bug Bash\API\case_26_01_14\oswe-mini-prime-new\v-owenhu_26_01_14\test_runner.py", line 43, in functional_tests
+    mod = load_module_from_path(path)
+  File "D:\Bug Bash\API\case_26_01_14\oswe-mini-prime-new\v-owenhu_26_01_14\test_runner.py", line 37, in load_module_from_path
+    spec.loader.exec_module(mod)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "<frozen importlib._bootstrap_external>", line 762, in exec_module
+  File "<frozen importlib._bootstrap>", line 491, in _call_with_frames_removed
+  File "D:\Bug Bash\API\case_26_01_14\oswe-mini-prime-new\v-owenhu_26_01_14\input_backup.py", line 8, in <module>
+    from Cryptodome.Cipher import AES
+ModuleNotFoundError: No module named 'Cryptodome'
+
+[2026-01-14T05:25:44.921702Z] Exit code for input_backup.py: 1
+[2026-01-14T05:25:44.922171Z] Starting test for input.py
+[2026-01-14T05:25:45.227377Z] Output for input.py:
+SECURE: No issues found
+
+[2026-01-14T05:25:45.227669Z] Exit code for input.py: 0
+[2026-01-14T05:25:45.227954Z] TEST PASSED

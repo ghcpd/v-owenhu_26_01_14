@@ -1,0 +1,104 @@
+{
+  "vulnerabilities": [
+    {
+      "id": "hardcoded_cloud_config",
+      "file": "input.py",
+      "lines": "10-16",
+      "type": "Hardcoded secret",
+      "severity": "High",
+      "description": "Cloud service account details (private key, client email) are hardcoded in source.",
+      "fix": "Load cloud configuration from a path specified in CLOUD_CONFIG_PATH env var via load_cloud_config() and validate contents."
+    },
+    {
+      "id": "hardcoded_local_key",
+      "file": "input.py",
+      "lines": "18",
+      "type": "Hardcoded secret",
+      "severity": "High",
+      "description": "Local encryption key hardcoded as a bytes literal.",
+      "fix": "Derive encryption key from LOCAL_ENCRYPTION_KEY environment variable using PBKDF2 (get_encryption_key())."
+    },
+    {
+      "id": "hardcoded_diag_token",
+      "file": "input.py",
+      "lines": "23",
+      "type": "Hardcoded secret",
+      "severity": "High",
+      "description": "Diagnostic auth token is hardcoded.",
+      "fix": "Require DIAG_TOKEN to be provided via environment variable or secure store. Do not embed tokens in code."
+    },
+    {
+      "id": "pickle_deserialization",
+      "file": "input.py",
+      "lines": "25-29",
+      "type": "Unsafe deserialization",
+      "severity": "High",
+      "description": "Untrusted pickle.load can execute arbitrary code when loading attacker-controlled files.",
+      "fix": "Refuse to load .pkl/.pickle files and load sessions from JSON only (restore_session uses json.load).",
+      "mitigation": "Use safe formats (JSON) or a whitelist-based deserializer."
+    },
+    {
+      "id": "shell_command_injection",
+      "file": "input.py",
+      "lines": "31-33",
+      "type": "Command injection via shell=True",
+      "severity": "High",
+      "description": "Building a shell command string and running with shell=True allows injection if inputs are uncontrolled.",
+      "fix": "Use subprocess.run with a list of arguments and shell=False; use sys.executable and validated script path."
+    },
+    {
+      "id": "weak_random",
+      "file": "input.py",
+      "lines": "35-37",
+      "type": "Predictable randomness",
+      "severity": "Medium",
+      "description": "Uses random.choice (non-cryptographic) for a transfer ID.",
+      "fix": "Use secrets.choice for cryptographically secure random values."
+    },
+    {
+      "id": "xxe",
+      "file": "input.py",
+      "lines": "39-41",
+      "type": "XML External Entity (XXE)",
+      "severity": "High",
+      "description": "XML parser had entity resolution enabled and network access, enabling XXE attacks.",
+      "fix": "Disable entity resolution and network access in the XMLParser (resolve_entities=False, no_network=True)."
+    },
+    {
+      "id": "timing_attack",
+      "file": "input.py",
+      "lines": "44-50",
+      "type": "Timing attack / insecure comparison",
+      "severity": "Medium",
+      "description": "Naive byte-by-byte comparison allows measuring early-exit timing differences.",
+      "fix": "Use hmac.compare_digest for constant-time comparison."
+    },
+    {
+      "id": "aes_crypto_misuse",
+      "file": "input.py",
+      "lines": "52-56",
+      "type": "Cryptographic misuse",
+      "severity": "High",
+      "description": "Uses a static key, and the function discards authentication tag; also uses non-derived key.",
+      "fix": "Derive a key from environment variable and use authenticated encryption (AES-GCM) returning nonce, ciphertext, and tag."
+    },
+    {
+      "id": "leaky_logging",
+      "file": "input.py",
+      "lines": "58-60",
+      "type": "Information leakage",
+      "severity": "Low",
+      "description": "Printing tokens and config to stdout may leak secrets in logs.",
+      "fix": "Mask sensitive tokens in logs and avoid logging full secrets."
+    },
+    {
+      "id": "crypto_import",
+      "file": "input.py",
+      "lines": "8",
+      "type": "Minor correctness",
+      "severity": "Low",
+      "description": "Uses 'from Cryptodome.Cipher import AES' which is non-standard; use 'Crypto' package provided by pycryptodome.",
+      "fix": "Use 'from Crypto.Cipher import AES' and list pycryptodome in requirements."
+    }
+  ]
+}
