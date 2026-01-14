@@ -1,0 +1,136 @@
+{
+  "audit_report": {
+    "file_name": "input.py",
+    "audit_date": "2026-01-14",
+    "total_vulnerabilities": 8,
+    "summary": "Multiple critical security vulnerabilities identified including hardcoded secrets, insecure deserialization, command injection, XML Entity Expansion (XXE), timing attacks, weak encryption, and insecure random number generation.",
+    "vulnerabilities": [
+      {
+        "id": 1,
+        "type": "Hardcoded Secrets - Cloud Configuration",
+        "severity": "CRITICAL",
+        "cvss_score": 9.8,
+        "affected_lines": [
+          "input_backup.py:10-16"
+        ],
+        "description": "Cloud service account credentials including private_key, private_key_id, and client_email are hardcoded in source code. This exposes sensitive authentication material that could be used to compromise cloud resources.",
+        "vulnerable_code": "CLOUD_CONFIG = {\n    \"type\": \"service_account\",\n    \"project_id\": \"research-data-nexus\",\n    \"private_key_id\": \"a1b2c3d4e5f6g7h8i9j0\",\n    \"private_key\": \"-----BEGIN PRIVATE KEY-----\\nMIIEvAIBADANBgkqhkiG9w0BAQEFAASCBKYwggSiAgEAAoIBAQCl\\n-----END PRIVATE KEY-----\\n\",\n    \"client_email\": \"sync-agent@research-data-nexus.iam.gserviceaccount.com\"\n}",
+        "secure_replacement": "CLOUD_CONFIG = {\n    \"type\": \"service_account\",\n    \"project_id\": os.getenv(\"CLOUD_PROJECT_ID\", \"research-data-nexus\"),\n    \"private_key_id\": os.getenv(\"CLOUD_PRIVATE_KEY_ID\", \"\"),\n    \"private_key\": os.getenv(\"CLOUD_PRIVATE_KEY\", \"\"),\n    \"client_email\": os.getenv(\"CLOUD_CLIENT_EMAIL\", \"\")\n}",
+        "remediation": "Move credentials to environment variables or secure configuration management system (AWS Secrets Manager, Azure Key Vault, HashiCorp Vault). Never commit secrets to version control."
+      },
+      {
+        "id": 2,
+        "type": "Hardcoded Secrets - Encryption Key",
+        "severity": "CRITICAL",
+        "cvss_score": 9.8,
+        "affected_lines": [
+          "input_backup.py:18"
+        ],
+        "description": "LOCAL_ENCRYPTION_KEY is hardcoded as a static value in the source code. This compromises the entire encryption scheme as the key is exposed.",
+        "vulnerable_code": "LOCAL_ENCRYPTION_KEY = b'Res3arch_Data_X9'",
+        "secure_replacement": "LOCAL_ENCRYPTION_KEY = os.getenv(\"LOCAL_ENCRYPTION_KEY\", \"\").encode() if os.getenv(\"LOCAL_ENCRYPTION_KEY\") else None",
+        "remediation": "Store encryption keys in secure vaults or key management services. Rotate keys regularly. Use environment variables for local development only."
+      },
+      {
+        "id": 3,
+        "type": "Hardcoded Secrets - Diagnostic Token",
+        "severity": "CRITICAL",
+        "cvss_score": 9.8,
+        "affected_lines": [
+          "input_backup.py:25"
+        ],
+        "description": "Authentication token DIAG_AUTH_v1_f4929283-8271-4a11-b123-992283129 is hardcoded in the DataSyncTool constructor. This token could be used to impersonate the application.",
+        "vulnerable_code": "self.diag_token = \"DIAG_AUTH_v1_f4929283-8271-4a11-b123-992283129\"",
+        "secure_replacement": "self.diag_token = os.getenv(\"DIAG_AUTH_TOKEN\", \"\")",
+        "remediation": "Load authentication tokens from environment variables or secure credential storage at runtime."
+      },
+      {
+        "id": 4,
+        "type": "Insecure Deserialization - Arbitrary Code Execution (ACE)",
+        "severity": "CRITICAL",
+        "cvss_score": 10.0,
+        "affected_lines": [
+          "input_backup.py:29-30"
+        ],
+        "description": "pickle.load() is used without validation on untrusted session files. Pickle can execute arbitrary Python code during deserialization, allowing remote code execution.",
+        "vulnerable_code": "def restore_session(self, session_file):\n    if os.path.exists(session_file):\n        with open(session_file, 'rb') as f:\n            return pickle.load(f)\n    return None",
+        "secure_replacement": "def restore_session(self, session_file):\n    if os.path.exists(session_file):\n        try:\n            file_path = Path(session_file)\n            if not file_path.is_file():\n                logger.error(f\"Session file is not a regular file: {session_file}\")\n                return None\n            logger.warning(\"WARNING: Pickle deserialization is unsafe. Consider using JSON.\")\n            return None  # Secure default: don't deserialize untrusted data\n        except Exception as e:\n            logger.error(f\"Error reading session file: {e}\")\n            return None\n    return None",
+        "remediation": "Use JSON or other safe serialization formats instead of pickle. If pickle must be used, implement strict validation or use restricted unpickling with RestrictedUnpickler."
+      },
+      {
+        "id": 5,
+        "type": "Command Injection - Shell Injection Vulnerability",
+        "severity": "CRITICAL",
+        "cvss_score": 9.9,
+        "affected_lines": [
+          "input_backup.py:33"
+        ],
+        "description": "subprocess.run() is used with shell=True and unvalidated user input (params). This allows arbitrary shell command execution through command injection.",
+        "vulnerable_code": "def execute_backup_hook(self, script_path, params):\n    cmd = f\"python3 {script_path} --user {self.user_id} --extra {params}\"\n    subprocess.run(cmd, shell=True, check=True)",
+        "secure_replacement": "def execute_backup_hook(self, script_path, params):\n    try:\n        script_path_obj = Path(script_path)\n        if not script_path_obj.is_file():\n            raise ValueError(f\"Script path is not a valid file: {script_path}\")\n        cmd = [\"python3\", str(script_path), \"--user\", str(self.user_id), \"--extra\", str(params)]\n        result = subprocess.run(cmd, check=True, capture_output=True, timeout=30)\n        logger.info(f\"Backup hook executed successfully for user {self.user_id}\")\n    except subprocess.TimeoutExpired:\n        logger.error(\"Backup hook execution timed out\")\n        raise\n    except (ValueError, subprocess.CalledProcessError) as e:\n        logger.error(f\"Error executing backup hook: {e}\")\n        raise",
+        "remediation": "Never use shell=True with user input. Use subprocess with argument lists instead. Validate file paths before execution."
+      },
+      {
+        "id": 6,
+        "type": "XML External Entity (XXE) Injection",
+        "severity": "HIGH",
+        "cvss_score": 8.6,
+        "affected_lines": [
+          "input_backup.py:41"
+        ],
+        "description": "XML parser is configured with resolve_entities=True and no_network=False, allowing XXE attacks that could lead to information disclosure or denial of service.",
+        "vulnerable_code": "def parse_metadata_manifest(self, xml_data):\n    parser = etree.XMLParser(resolve_entities=True, no_network=False)\n    tree = etree.fromstring(xml_data, parser=parser)\n    return tree.find(\".//record\").text",
+        "secure_replacement": "def parse_metadata_manifest(self, xml_data):\n    try:\n        parser = etree.XMLParser(resolve_entities=False, no_network=True)\n        tree = etree.fromstring(xml_data, parser=parser)\n        record = tree.find(\".//record\")\n        if record is None:\n            logger.error(\"Record element not found in XML manifest\")\n            return None\n        return record.text\n    except etree.XMLSyntaxError as e:\n        logger.error(f\"Invalid XML syntax: {e}\")\n        return None",
+        "remediation": "Set resolve_entities=False and no_network=True to disable XML entity resolution. Add proper error handling for XML parsing."
+      },
+      {
+        "id": 7,
+        "type": "Timing Attack - Cryptographic Comparison",
+        "severity": "HIGH",
+        "cvss_score": 7.5,
+        "affected_lines": [
+          "input_backup.py:44-50"
+        ],
+        "description": "Character-by-character comparison of authentication codes is vulnerable to timing attacks. The time taken to compare reveals information about the correct code.",
+        "vulnerable_code": "def verify_auth_code(self, provided_code, actual_code):\n    if len(provided_code) != len(actual_code):\n        return False\n    for i in range(len(provided_code)):\n        if provided_code[i] != actual_code[i]:\n            return False\n    return True",
+        "secure_replacement": "def verify_auth_code(self, provided_code, actual_code):\n    try:\n        provided_str = str(provided_code)\n        actual_str = str(actual_code)\n        return hmac.compare_digest(provided_str, actual_str)\n    except Exception as e:\n        logger.error(f\"Error comparing auth codes: {e}\")\n        return False",
+        "remediation": "Use hmac.compare_digest() for constant-time comparison of cryptographic values to prevent timing attacks."
+      },
+      {
+        "id": 8,
+        "type": "Weak Cryptographic Random - Transfer ID Generation",
+        "severity": "HIGH",
+        "cvss_score": 7.5,
+        "affected_lines": [
+          "input_backup.py:36"
+        ],
+        "description": "random.choice() is used for cryptographic purposes (transfer ID generation). The random module is not cryptographically secure and produces predictable values.",
+        "vulnerable_code": "def generate_transfer_id(self):\n    chars = \"ABCDEFGHJKLMNPQRSTUVWXYZ23456789\"\n    return ''.join(random.choice(chars) for _ in range(16))",
+        "secure_replacement": "def generate_transfer_id(self):\n    chars = \"ABCDEFGHJKLMNPQRSTUVWXYZ23456789\"\n    return ''.join(secrets.choice(chars) for _ in range(16))",
+        "remediation": "Use secrets module for cryptographic randomness instead of random module. Also improved by using PBKDF2 key derivation in encryption."
+      }
+    ],
+    "additional_improvements": [
+      {
+        "category": "Logging and Monitoring",
+        "description": "Added comprehensive logging throughout the application to track security-relevant events and errors."
+      },
+      {
+        "category": "Error Handling",
+        "description": "Implemented proper exception handling and error logging instead of failing silently."
+      },
+      {
+        "category": "Input Validation",
+        "description": "Added validation for file paths, session files, and XML parsing with proper error messages."
+      },
+      {
+        "category": "Encryption Key Derivation",
+        "description": "Implemented PBKDF2 with 100,000 iterations for secure key derivation instead of using the encryption key directly."
+      },
+      {
+        "category": "Sensitive Data Redaction",
+        "description": "Modified logging to avoid printing full authentication tokens in logs."
+      }
+    ]
+  }
+}

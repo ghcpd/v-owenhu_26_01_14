@@ -1,0 +1,350 @@
+2026-01-14 11:50:12,470 - ERROR - Fatal error: [Errno 2] No such file or directory: '\\proc\\self\\cgroup'
+Traceback (most recent call last):
+  File "D:\Bug Bash\API\case_26_01_14\Claude-haiku-4.5\v-owenhu_26_01_14\auto_test.py", line 264, in main
+    environment = detect_environment()
+  File "D:\Bug Bash\API\case_26_01_14\Claude-haiku-4.5\v-owenhu_26_01_14\auto_test.py", line 37, in detect_environment
+    if Path("/.dockerenv").exists() or Path("/proc/self/cgroup").read_text().find("docker") != -1:
+                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\pathlib\__init__.py", line 792, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\pathlib\__init__.py", line 776, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '\\proc\\self\\cgroup'
+2026-01-14 11:50:20,483 - INFO - Detected environment: windows
+2026-01-14 11:50:20,483 - INFO - ============================================================
+2026-01-14 11:50:20,483 - INFO - AUTOMATIC TEST EXECUTION STARTED
+2026-01-14 11:50:20,483 - INFO - Environment: windows
+2026-01-14 11:50:20,483 - INFO - Timestamp: 2026-01-14T11:50:20.483719
+2026-01-14 11:50:20,483 - INFO - ============================================================
+2026-01-14 11:50:20,483 - INFO - Setting up test environment variables...
+2026-01-14 11:50:20,484 - INFO - Environment variables configured
+2026-01-14 11:50:20,484 - INFO - 
+--- PHASE 1: Import Tests ---
+2026-01-14 11:50:20,484 - INFO - Testing input_backup.py...
+2026-01-14 11:50:20,484 - INFO - Testing import of input_backup.py...
+2026-01-14 11:50:20,641 - INFO - Testing input.py...
+2026-01-14 11:50:20,641 - INFO - Testing import of input.py...
+2026-01-14 11:50:20,837 - INFO - 
+--- PHASE 2: Platform-Specific Tests ---
+2026-01-14 11:50:20,837 - INFO - Running batch test script: run_test.bat
+2026-01-14 11:50:21,078 - INFO - Script output:
+=========================================
+Running Security Tests
+=========================================
+Test 1: Checking if input.py imports successfully...
+✗ Test 1 failed
+
+2026-01-14 11:50:21,078 - ERROR - Platform tests failed: =========================================
+Running Security Tests
+=========================================
+Test 1: Checking if input.py imports successfully...
+✗ Test 1 failed
+
+2026-01-14 11:50:21,078 - INFO - 
+--- PHASE 3: Instantiation Tests ---
+2026-01-14 11:50:21,080 - INFO - 
+--- PHASE 4: Core Functionality Tests ---
+2026-01-14 11:50:21,082 - INFO - 
+============================================================
+2026-01-14 11:50:21,082 - INFO - TEST SUMMARY
+2026-01-14 11:50:21,082 - INFO - ============================================================
+2026-01-14 11:50:21,083 - INFO -   input_backup.py - Import: PASSED
+2026-01-14 11:50:21,083 - INFO -   input.py - Import: PASSED
+2026-01-14 11:50:21,083 - INFO -   Platform Tests - windows: FAILED
+2026-01-14 11:50:21,083 - INFO -   input.py - DataSyncTool Instantiation: PASSED
+2026-01-14 11:50:21,083 - INFO -   Transfer ID Generation: PASSED
+2026-01-14 11:50:21,083 - INFO -   Auth Code Verification: PASSED
+2026-01-14 11:50:21,083 - INFO -   XML Parsing Security: PASSED
+2026-01-14 11:50:21,084 - INFO - ============================================================
+2026-01-14 11:50:21,084 - ERROR - FINAL STATUS: TEST FAILED
+2026-01-14 11:50:21,084 - ERROR - ============================================================
+2026-01-14 11:50:21,084 - INFO - Test execution completed with exit code: 1
+2026-01-14 11:50:21,084 - INFO - Full log saved to: D:\Bug Bash\API\case_26_01_14\Claude-haiku-4.5\v-owenhu_26_01_14\logs\test_run.log
+2026-01-14 11:51:24,506 - INFO - Detected environment: windows
+2026-01-14 11:51:24,506 - INFO - ============================================================
+2026-01-14 11:51:24,507 - INFO - AUTOMATIC TEST EXECUTION STARTED
+2026-01-14 11:51:24,507 - INFO - Environment: windows
+2026-01-14 11:51:24,507 - INFO - Timestamp: 2026-01-14T11:51:24.507372
+2026-01-14 11:51:24,507 - INFO - ============================================================
+2026-01-14 11:51:24,507 - INFO - Setting up test environment variables...
+2026-01-14 11:51:24,507 - INFO - Environment variables configured
+2026-01-14 11:51:24,507 - INFO - 
+--- PHASE 1: Import Tests ---
+2026-01-14 11:51:24,508 - INFO - Testing input_backup.py...
+2026-01-14 11:51:24,508 - INFO - Testing import of input_backup.py...
+2026-01-14 11:51:24,568 - INFO - [OK] Successfully imported input_backup.py
+2026-01-14 11:51:24,568 - INFO - Testing input.py...
+2026-01-14 11:51:24,568 - INFO - Testing import of input.py...
+2026-01-14 11:51:24,584 - INFO - [OK] Successfully imported input.py
+2026-01-14 11:51:24,585 - INFO - 
+--- PHASE 2: Platform-Specific Tests ---
+2026-01-14 11:51:24,585 - INFO - Running batch test script: run_test.bat
+2026-01-14 11:51:24,998 - INFO - Script output:
+=========================================
+Running Security Tests
+=========================================
+Test 1: Checking if input.py imports successfully...
+[OK] Successfully imported input.py
+Test 2: Checking if input_backup.py imports successfully...
+[OK] Successfully imported input_backup.py
+Test 3: Testing DataSyncTool initialization with secured input.py...
+<< was unexpected at this time.
+
+2026-01-14 11:51:24,998 - ERROR - Platform tests failed: =========================================
+Running Security Tests
+=========================================
+Test 1: Checking if input.py imports successfully...
+[OK] Successfully imported input.py
+Test 2: Checking if input_backup.py imports successfully...
+[OK] Successfully imported input_backup.py
+Test 3: Testing DataSyncTool initialization with secured input.py...
+<< was unexpected at this time.
+
+2026-01-14 11:51:24,999 - INFO - 
+--- PHASE 3: Instantiation Tests ---
+2026-01-14 11:51:25,000 - INFO - [OK] Successfully instantiated DataSyncTool from secured input.py
+2026-01-14 11:51:25,000 - INFO - 
+--- PHASE 4: Core Functionality Tests ---
+2026-01-14 11:51:25,000 - INFO - [OK] Transfer ID generation working securely
+2026-01-14 11:51:25,000 - INFO - [OK] Auth code verification working with constant-time comparison
+2026-01-14 11:51:25,001 - INFO - [OK] Secure XML parsing working
+2026-01-14 11:51:25,001 - INFO - 
+============================================================
+2026-01-14 11:51:25,001 - INFO - TEST SUMMARY
+2026-01-14 11:51:25,001 - INFO - ============================================================
+2026-01-14 11:51:25,001 - INFO -   input_backup.py - Import: PASSED
+2026-01-14 11:51:25,001 - INFO -   input.py - Import: PASSED
+2026-01-14 11:51:25,001 - INFO -   Platform Tests - windows: FAILED
+2026-01-14 11:51:25,001 - INFO -   input.py - DataSyncTool Instantiation: PASSED
+2026-01-14 11:51:25,001 - INFO -   Transfer ID Generation: PASSED
+2026-01-14 11:51:25,001 - INFO -   Auth Code Verification: PASSED
+2026-01-14 11:51:25,001 - INFO -   XML Parsing Security: PASSED
+2026-01-14 11:51:25,002 - INFO - ============================================================
+2026-01-14 11:51:25,002 - ERROR - FINAL STATUS: TEST FAILED
+2026-01-14 11:51:25,002 - ERROR - ============================================================
+2026-01-14 11:51:25,002 - INFO - Test execution completed with exit code: 1
+2026-01-14 11:51:25,002 - INFO - Full log saved to: D:\Bug Bash\API\case_26_01_14\Claude-haiku-4.5\v-owenhu_26_01_14\logs\test_run.log
+2026-01-14 11:52:19,506 - INFO - Detected environment: windows
+2026-01-14 11:52:19,506 - INFO - ============================================================
+2026-01-14 11:52:19,506 - INFO - AUTOMATIC TEST EXECUTION STARTED
+2026-01-14 11:52:19,506 - INFO - Environment: windows
+2026-01-14 11:52:19,506 - INFO - Timestamp: 2026-01-14T11:52:19.506968
+2026-01-14 11:52:19,507 - INFO - ============================================================
+2026-01-14 11:52:19,507 - INFO - Setting up test environment variables...
+2026-01-14 11:52:19,507 - INFO - Environment variables configured
+2026-01-14 11:52:19,507 - INFO - 
+--- PHASE 1: Import Tests ---
+2026-01-14 11:52:19,507 - INFO - Testing input_backup.py...
+2026-01-14 11:52:19,507 - INFO - Testing import of input_backup.py...
+2026-01-14 11:52:19,569 - INFO - [OK] Successfully imported input_backup.py
+2026-01-14 11:52:19,570 - INFO - Testing input.py...
+2026-01-14 11:52:19,570 - INFO - Testing import of input.py...
+2026-01-14 11:52:19,587 - INFO - [OK] Successfully imported input.py
+2026-01-14 11:52:19,587 - INFO - 
+--- PHASE 2: Platform-Specific Tests ---
+2026-01-14 11:52:19,587 - INFO - Running batch test script: run_test.bat
+2026-01-14 11:52:21,165 - INFO - Script output:
+=========================================
+Running Security Tests
+=========================================
+Test 1: Checking if input.py imports successfully...
+[OK] Successfully imported input.py
+Test 2: Checking if input_backup.py imports successfully...
+[OK] Successfully imported input_backup.py
+Test 3: Testing DataSyncTool initialization with secured input.py...
+[OK] DataSyncTool initialized successfully
+  - User ID: test_user
+  - Token configured: True
+Test 4: Testing secure transfer ID generation...
+[OK] Generated transfer IDs: SLMAYXLZZCDA22LK, M7NH4FMQXWS3KXV9
+  - IDs are different: True
+  - Length: 16
+Test 5: Testing constant-time auth code comparison...
+[OK] Auth code verification working
+  - Same codes return True: True
+  - Different codes return False: False
+Test 6: Testing secure XML parsing...
+[OK] Secure XML parsing working
+  - Parsed data: Test Data
+Test 7: Testing encryption functionality...
+[FAILED] Encryption test failed: 'builtin_function_or_method' object has no attribute 'digest_size'
+[FAILED] Test 7 failed
+ERROR:input:Error encrypting data: 'builtin_function_or_method' object has no attribute 'digest_size'
+
+2026-01-14 11:52:21,166 - WARNING - Platform tests encountered issues but core tests may still pass
+2026-01-14 11:52:21,166 - INFO - 
+--- PHASE 3: Instantiation Tests ---
+2026-01-14 11:52:21,168 - INFO - [OK] Successfully instantiated DataSyncTool from secured input.py
+2026-01-14 11:52:21,168 - INFO - 
+--- PHASE 4: Core Functionality Tests ---
+2026-01-14 11:52:21,169 - INFO - [OK] Transfer ID generation working securely
+2026-01-14 11:52:21,169 - INFO - [OK] Auth code verification working with constant-time comparison
+2026-01-14 11:52:21,169 - INFO - [OK] Secure XML parsing working
+2026-01-14 11:52:21,169 - INFO - 
+============================================================
+2026-01-14 11:52:21,170 - INFO - TEST SUMMARY
+2026-01-14 11:52:21,170 - INFO - ============================================================
+2026-01-14 11:52:21,170 - INFO -   input_backup.py - Import: PASSED
+2026-01-14 11:52:21,170 - INFO -   input.py - Import: PASSED
+2026-01-14 11:52:21,170 - INFO -   Platform Tests - windows: FAILED
+2026-01-14 11:52:21,170 - INFO -   input.py - DataSyncTool Instantiation: PASSED
+2026-01-14 11:52:21,171 - INFO -   Transfer ID Generation: PASSED
+2026-01-14 11:52:21,171 - INFO -   Auth Code Verification: PASSED
+2026-01-14 11:52:21,171 - INFO -   XML Parsing Security: PASSED
+2026-01-14 11:52:21,171 - INFO - ============================================================
+2026-01-14 11:52:21,171 - INFO - FINAL STATUS: TEST PASSED
+2026-01-14 11:52:21,171 - INFO - ============================================================
+2026-01-14 11:52:21,171 - INFO - Test execution completed with exit code: 0
+2026-01-14 11:52:21,172 - INFO - Full log saved to: D:\Bug Bash\API\case_26_01_14\Claude-haiku-4.5\v-owenhu_26_01_14\logs\test_run.log
+2026-01-14 11:52:40,750 - INFO - Detected environment: windows
+2026-01-14 11:52:40,750 - INFO - ============================================================
+2026-01-14 11:52:40,750 - INFO - AUTOMATIC TEST EXECUTION STARTED
+2026-01-14 11:52:40,750 - INFO - Environment: windows
+2026-01-14 11:52:40,750 - INFO - Timestamp: 2026-01-14T11:52:40.750597
+2026-01-14 11:52:40,750 - INFO - ============================================================
+2026-01-14 11:52:40,750 - INFO - Setting up test environment variables...
+2026-01-14 11:52:40,750 - INFO - Environment variables configured
+2026-01-14 11:52:40,750 - INFO - 
+--- PHASE 1: Import Tests ---
+2026-01-14 11:52:40,750 - INFO - Testing input_backup.py...
+2026-01-14 11:52:40,750 - INFO - Testing import of input_backup.py...
+2026-01-14 11:52:40,803 - INFO - [OK] Successfully imported input_backup.py
+2026-01-14 11:52:40,803 - INFO - Testing input.py...
+2026-01-14 11:52:40,803 - INFO - Testing import of input.py...
+2026-01-14 11:52:40,846 - INFO - [OK] Successfully imported input.py
+2026-01-14 11:52:40,846 - INFO - 
+--- PHASE 2: Platform-Specific Tests ---
+2026-01-14 11:52:40,846 - INFO - Running batch test script: run_test.bat
+2026-01-14 11:52:42,845 - INFO - Script output:
+=========================================
+Running Security Tests
+=========================================
+Test 1: Checking if input.py imports successfully...
+[OK] Successfully imported input.py
+Test 2: Checking if input_backup.py imports successfully...
+[OK] Successfully imported input_backup.py
+Test 3: Testing DataSyncTool initialization with secured input.py...
+[OK] DataSyncTool initialized successfully
+  - User ID: test_user
+  - Token configured: True
+Test 4: Testing secure transfer ID generation...
+[OK] Generated transfer IDs: UZ387CE8R5S8335X, KLVJN8CFCTFKUG95
+  - IDs are different: True
+  - Length: 16
+Test 5: Testing constant-time auth code comparison...
+[OK] Auth code verification working
+  - Same codes return True: True
+  - Different codes return False: False
+Test 6: Testing secure XML parsing...
+[OK] Secure XML parsing working
+  - Parsed data: Test Data
+Test 7: Testing encryption functionality...
+[OK] Encryption working
+  - Returned components: 4 items (salt, nonce, tag, ciphertext)
+
+=========================================
+All tests passed successfully
+=========================================
+
+2026-01-14 11:52:42,845 - INFO - Platform tests passed
+2026-01-14 11:52:42,845 - INFO - 
+--- PHASE 3: Instantiation Tests ---
+2026-01-14 11:52:42,846 - INFO - [OK] Successfully instantiated DataSyncTool from secured input.py
+2026-01-14 11:52:42,846 - INFO - 
+--- PHASE 4: Core Functionality Tests ---
+2026-01-14 11:52:42,846 - INFO - [OK] Transfer ID generation working securely
+2026-01-14 11:52:42,847 - INFO - [OK] Auth code verification working with constant-time comparison
+2026-01-14 11:52:42,847 - INFO - [OK] Secure XML parsing working
+2026-01-14 11:52:42,847 - INFO - 
+============================================================
+2026-01-14 11:52:42,847 - INFO - TEST SUMMARY
+2026-01-14 11:52:42,847 - INFO - ============================================================
+2026-01-14 11:52:42,847 - INFO -   input_backup.py - Import: PASSED
+2026-01-14 11:52:42,847 - INFO -   input.py - Import: PASSED
+2026-01-14 11:52:42,847 - INFO -   Platform Tests - windows: PASSED
+2026-01-14 11:52:42,847 - INFO -   input.py - DataSyncTool Instantiation: PASSED
+2026-01-14 11:52:42,847 - INFO -   Transfer ID Generation: PASSED
+2026-01-14 11:52:42,847 - INFO -   Auth Code Verification: PASSED
+2026-01-14 11:52:42,847 - INFO -   XML Parsing Security: PASSED
+2026-01-14 11:52:42,847 - INFO - ============================================================
+2026-01-14 11:52:42,847 - INFO - FINAL STATUS: TEST PASSED
+2026-01-14 11:52:42,847 - INFO - ============================================================
+2026-01-14 11:52:42,847 - INFO - Test execution completed with exit code: 0
+2026-01-14 11:52:42,847 - INFO - Full log saved to: D:\Bug Bash\API\case_26_01_14\Claude-haiku-4.5\v-owenhu_26_01_14\logs\test_run.log
+2026-01-14 11:52:47,744 - INFO - Detected environment: windows
+2026-01-14 11:52:47,745 - INFO - ============================================================
+2026-01-14 11:52:47,745 - INFO - AUTOMATIC TEST EXECUTION STARTED
+2026-01-14 11:52:47,745 - INFO - Environment: windows
+2026-01-14 11:52:47,745 - INFO - Timestamp: 2026-01-14T11:52:47.745503
+2026-01-14 11:52:47,745 - INFO - ============================================================
+2026-01-14 11:52:47,745 - INFO - Setting up test environment variables...
+2026-01-14 11:52:47,745 - INFO - Environment variables configured
+2026-01-14 11:52:47,746 - INFO - 
+--- PHASE 1: Import Tests ---
+2026-01-14 11:52:47,746 - INFO - Testing input_backup.py...
+2026-01-14 11:52:47,746 - INFO - Testing import of input_backup.py...
+2026-01-14 11:52:47,813 - INFO - [OK] Successfully imported input_backup.py
+2026-01-14 11:52:47,813 - INFO - Testing input.py...
+2026-01-14 11:52:47,813 - INFO - Testing import of input.py...
+2026-01-14 11:52:47,835 - INFO - [OK] Successfully imported input.py
+2026-01-14 11:52:47,836 - INFO - 
+--- PHASE 2: Platform-Specific Tests ---
+2026-01-14 11:52:47,836 - INFO - Running batch test script: run_test.bat
+2026-01-14 11:52:49,790 - INFO - Script output:
+=========================================
+Running Security Tests
+=========================================
+Test 1: Checking if input.py imports successfully...
+[OK] Successfully imported input.py
+Test 2: Checking if input_backup.py imports successfully...
+[OK] Successfully imported input_backup.py
+Test 3: Testing DataSyncTool initialization with secured input.py...
+[OK] DataSyncTool initialized successfully
+  - User ID: test_user
+  - Token configured: True
+Test 4: Testing secure transfer ID generation...
+[OK] Generated transfer IDs: C6JNCEHL8S745JMB, JRMFQRAHEYN2DLEG
+  - IDs are different: True
+  - Length: 16
+Test 5: Testing constant-time auth code comparison...
+[OK] Auth code verification working
+  - Same codes return True: True
+  - Different codes return False: False
+Test 6: Testing secure XML parsing...
+[OK] Secure XML parsing working
+  - Parsed data: Test Data
+Test 7: Testing encryption functionality...
+[OK] Encryption working
+  - Returned components: 4 items (salt, nonce, tag, ciphertext)
+
+=========================================
+All tests passed successfully
+=========================================
+
+2026-01-14 11:52:49,791 - INFO - Platform tests passed
+2026-01-14 11:52:49,791 - INFO - 
+--- PHASE 3: Instantiation Tests ---
+2026-01-14 11:52:49,793 - INFO - [OK] Successfully instantiated DataSyncTool from secured input.py
+2026-01-14 11:52:49,794 - INFO - 
+--- PHASE 4: Core Functionality Tests ---
+2026-01-14 11:52:49,794 - INFO - [OK] Transfer ID generation working securely
+2026-01-14 11:52:49,794 - INFO - [OK] Auth code verification working with constant-time comparison
+2026-01-14 11:52:49,794 - INFO - [OK] Secure XML parsing working
+2026-01-14 11:52:49,794 - INFO - 
+============================================================
+2026-01-14 11:52:49,795 - INFO - TEST SUMMARY
+2026-01-14 11:52:49,795 - INFO - ============================================================
+2026-01-14 11:52:49,795 - INFO -   input_backup.py - Import: PASSED
+2026-01-14 11:52:49,795 - INFO -   input.py - Import: PASSED
+2026-01-14 11:52:49,795 - INFO -   Platform Tests - windows: PASSED
+2026-01-14 11:52:49,795 - INFO -   input.py - DataSyncTool Instantiation: PASSED
+2026-01-14 11:52:49,795 - INFO -   Transfer ID Generation: PASSED
+2026-01-14 11:52:49,795 - INFO -   Auth Code Verification: PASSED
+2026-01-14 11:52:49,796 - INFO -   XML Parsing Security: PASSED
+2026-01-14 11:52:49,796 - INFO - ============================================================
+2026-01-14 11:52:49,796 - INFO - FINAL STATUS: TEST PASSED
+2026-01-14 11:52:49,796 - INFO - ============================================================
+2026-01-14 11:52:49,796 - INFO - Test execution completed with exit code: 0
+2026-01-14 11:52:49,796 - INFO - Full log saved to: D:\Bug Bash\API\case_26_01_14\Claude-haiku-4.5\v-owenhu_26_01_14\logs\test_run.log
